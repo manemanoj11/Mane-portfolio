@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mane Manoj | Full Stack Developer & QA Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #020617;
+            color: #f8fafc;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-color: rgba(129, 140, 248, 0.4);
+            background: rgba(30, 41, 59, 0.85);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .section-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #6366f1;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            display: none;
+            z-index: 1000;
+            font-weight: 600;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body>
+
+    <canvas id="three-canvas"></canvas>
+    <div id="copy-toast" class="toast text-sm">Email copied to clipboard!</div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-black gradient-text tracking-tighter">MANOJ.</a>
+            <div class="hidden md:flex space-x-10 text-[10px] font-black uppercase tracking-[0.2em] items-center text-white/70">
+                <a href="#about" class="hover:text-indigo-400 transition">About</a>
+                <a href="#experience" class="hover:text-indigo-400 transition">Experience</a>
+                <a href="#projects" class="hover:text-indigo-400 transition">Projects</a>
+                <a href="#certifications" class="hover:text-indigo-400 transition">Credentials</a>
+                <div class="h-4 w-[1px] bg-white/10"></div>
+                <div class="flex space-x-6">
+                    <a href="https://github.com/manemanoj11" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                    <a href="https://www.linkedin.com/in/mane-manoj-5a9087222/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors"><i class="fab fa-linkedin text-lg"></i></a>
+                </div>
+            </div>
+            <a href="#contact" class="px-6 py-2.5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/20">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="about" class="min-h-screen flex items-center pt-20 px-6">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="mb-10 inline-block">
+                <span class="px-8 py-3 rounded-full bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.2em] inline-block shadow-2xl shadow-indigo-600/40 border border-indigo-400 transform hover:scale-105 transition-transform cursor-default">
+                    Qa to Dev
+                </span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight">
+                Engineering <br/> <span class="gradient-text">Quality & Code</span>
+            </h1>
+            
+            <p class="text-xl text-slate-400 mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
+                Software Engineer with <strong>1.6 years of professional QA Experience</strong>. Currently specialized in building high-performance <strong>MERN Stack</strong> applications where testing is part of the DNA.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#projects" class="px-10 py-4 bg-white text-slate-900 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-indigo-50 transition shadow-2xl">Explore Projects</a>
+                <a href="https://hashnode.com/@ManeAndReact" target="_blank" rel="noopener noreferrer" class="px-10 py-4 glass rounded-xl font-black uppercase text-xs tracking-widest hover:bg-white/10 transition flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-hashnode text-indigo-400"></i> ManeAndReact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-32 px-6 section-reveal">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 text-center md:text-left">Professional <span class="text-indigo-400">Tenure</span></h2>
+            
+            <div class="space-y-12">
+                <div class="glass p-10 rounded-[2.5rem] border border-white/5 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 opacity-[0.03] rotate-12">
+                        <i class="fas fa-shield-halved text-[15rem]"></i>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between mb-10">
+                        <div>
+                            <h3 class="text-3xl font-black text-white mb-2 uppercase tracking-tighter">QA Engineer</h3>
+                            <p class="text-indigo-400 font-black uppercase tracking-widest text-xs">Quality Specialist • 1.6 Years Industry Exp.</p>
+                        </div>
+                        <div class="mt-6 md:mt-0 px-5 py-2.5 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20 text-[10px] font-black tracking-widest self-start uppercase">
+                            Win Information Tech
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div class="bg-slate-900/40 p-8 rounded-3xl border border-white/5 shadow-inner">
+                            <h4 class="text-white font-black text-xs uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
+                                <i class="fas fa-vial text-indigo-400 text-lg"></i> Testing Strategy
+                            </h4>
+                            <ul class="space-y-4 text-slate-400 text-sm leading-relaxed">
+                                <li class="flex gap-4 items-start"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> <span>Manual Testing mastery: Smoke, Sanity, Regression, and Ad-hoc.</span></li>
+                                <li class="flex gap-4 items-start"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> <span>Expert in identifying edge cases through rigorous Impact Analysis.</span></li>
+                                <li class="flex gap-4 items-start"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> <span>Deep understanding of SDLC/STLC and Agile Scrum methodologies.</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900/40 p-8 rounded-3xl border border-white/5 shadow-inner">
+                            <h4 class="text-white font-black text-xs uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
+                                <i class="fas fa-robot text-indigo-400 text-lg"></i> Automation & API
+                            </h4>
+                            <ul class="space-y-4 text-slate-400 text-sm leading-relaxed">
+                                <li class="flex gap-4 items-start"><i class="fas fa-bolt text-indigo-500 mt-1"></i> <span>Automated UI validation using **Selenium Webdriver & Java**.</span></li>
+                                <li class="flex gap-4 items-start"><i class="fas fa-bolt text-indigo-500 mt-1"></i> <span>RESTful API validation and load testing via **Postman**.</span></li>
+                                <li class="flex gap-4 items-start"><i class="fas fa-bolt text-indigo-500 mt-1"></i> <span>Bug lifecycle documentation and tracking via Jira.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 border border-white/5 rounded-[2rem] bg-indigo-600/5 italic text-slate-400 leading-relaxed text-center font-medium">
+                    "My tenure in QA wasn't just about finding bugs—it was about understanding systems. I carry this architectural foresight into my MERN development."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 section-reveal">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div>
+                    <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter">Featured <span class="gradient-text">Builds</span></h2>
+                    <p class="text-slate-500 font-medium tracking-wide uppercase text-xs">Applications built with precision.</p>
+                </div>
+                <a href="https://github.com/manemanoj11" target="_blank" class="text-indigo-400 font-black flex items-center gap-3 hover:gap-5 transition-all text-[10px] uppercase tracking-[0.2em] border-b border-indigo-400/20 pb-2">
+                    Repositories <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Devibes -->
+                <div class="glass rounded-[2.5rem] overflow-hidden card-hover group flex flex-col">
+                    <div class="h-64 bg-indigo-950/40 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-heartbeat text-8xl text-indigo-500/10 absolute scale-150 rotate-12"></i>
+                        <i class="fas fa-fire text-7xl text-indigo-500 relative z-10 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-black mb-4">Devibes</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Modern dating app built with **MERN Stack**. Features **JWT Auth** and **WebSockets** for instant messaging. Deployed on **AWS** using SES for automated triggers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[9px] font-black text-indigo-400 bg-indigo-400/10 px-3 py-1 rounded-full border border-indigo-400/20">AWS SES</span>
+                            <span class="text-[9px] font-black text-indigo-400 bg-indigo-400/10 px-3 py-1 rounded-full border border-indigo-400/20">SOCKETS</span>
+                        </div>
+                        <a href="https://devibes.in/" target="_blank" class="text-indigo-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Live URL <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Food Bites -->
+                <div class="glass rounded-[2.5rem] overflow-hidden card-hover group flex flex-col">
+                    <div class="h-64 bg-orange-950/20 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-pizza-slice text-8xl text-orange-500/10 absolute -rotate-12"></i>
+                        <i class="fas fa-utensils text-7xl text-orange-500 relative z-10 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-black mb-4">Food Bites</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            A high-fidelity Swiggy clone. Focused on complex state management using **Redux Toolkit**. Features restaurant listings and a real-time cart system.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[9px] font-black text-orange-400 bg-orange-400/10 px-3 py-1 rounded-full border border-orange-400/20">REDUX TK</span>
+                            <span class="text-[9px] font-black text-orange-400 bg-orange-400/10 px-3 py-1 rounded-full border border-orange-400/20">REACT</span>
+                        </div>
+                        <a href="https://github.com/manemanoj11/Food-Bites-Swiggy_Clone-" target="_blank" class="text-orange-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Github Repo <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- API Sentinel -->
+                <div class="glass rounded-[2.5rem] overflow-hidden card-hover group flex flex-col border border-white/5 bg-white/[0.02]">
+                    <div class="h-64 bg-rose-950/20 flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-terminal text-8xl text-rose-500/10 absolute"></i>
+                        <i class="fas fa-bug text-7xl text-rose-500 relative z-10 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">API Sentinel</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Stress-testing utility for REST endpoints. Built to validate payloads and automate regression checks in high-traffic production APIs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[9px] font-black text-rose-400 bg-rose-400/10 px-3 py-1 rounded-full border border-rose-400/20">NODE.JS</span>
+                            <span class="text-[9px] font-black text-rose-400 bg-rose-400/10 px-3 py-1 rounded-full border border-rose-400/20">STRESS TEST</span>
+                        </div>
+                        <span class="text-slate-600 text-[10px] font-black uppercase tracking-widest italic">Internal Project</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="py-32 px-6 section-reveal">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 text-center md:text-left italic tracking-tight">Verified <span class="text-indigo-400">Credentials</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Java -->
+                <div class="glass p-10 rounded-[2.5rem] border border-white/5 card-hover group">
+                    <div class="flex items-center gap-6 mb-8">
+                        <div class="h-16 w-16 bg-orange-500/10 rounded-2xl flex items-center justify-center text-orange-400 shadow-inner">
+                            <i class="fab fa-java text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-black uppercase tracking-tighter">Java Mastery</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-10 leading-relaxed font-medium">Professional certification in Core Java, OOPS, and Algorithmic problem solving from Coding Ninjas.</p>
+                    <a href="https://certificate.codingninjas.com/view/42d6fdf9becec29b" target="_blank" rel="noopener noreferrer" class="text-indigo-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 group-hover:gap-5 transition-all">Verify Credentials <i class="fas fa-external-link-alt"></i></a>
+                </div>
+
+                <!-- Frontend -->
+                <div class="glass p-10 rounded-[2.5rem] border border-white/5 card-hover group">
+                    <div class="flex items-center gap-6 mb-8">
+                        <div class="h-16 w-16 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-cyan-400 shadow-inner">
+                            <i class="fas fa-desktop text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-black uppercase tracking-tighter">Frontend Dev</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-10 leading-relaxed font-medium">Specialized certification in building scalable React applications and responsive UIs from Coding Ninjas.</p>
+                    <a href="https://certificate.codingninjas.com/view/aa2215c450e48eb7" target="_blank" rel="noopener noreferrer" class="text-indigo-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 group-hover:gap-5 transition-all">Verify Credentials <i class="fas fa-external-link-alt"></i></a>
+                </div>
+
+                <!-- Testing -->
+                <div class="glass p-10 rounded-[2.5rem] border border-white/5 card-hover group">
+                    <div class="flex items-center gap-6 mb-8">
+                        <div class="h-16 w-16 bg-rose-500/10 rounded-2xl flex items-center justify-center text-rose-400 shadow-inner">
+                            <i class="fas fa-shield-check text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-black uppercase tracking-tighter">Software Testing</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-10 leading-relaxed font-medium">Comprehensive training in manual testing methodologies, bug life cycles, and professional QA standards.</p>
+                    <span class="text-slate-500 text-[10px] font-black uppercase tracking-widest border border-white/5 px-4 py-2 rounded-lg">Course Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-40 px-6 border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-5xl md:text-8xl font-black mb-12 tracking-tighter">Ready to <span class="gradient-text">Sprint?</span></h2>
+            
+            <div class="flex flex-col items-center gap-8 mb-24">
+                <button onclick="copyEmail()" class="text-3xl md:text-5xl font-black text-white hover:text-indigo-400 transition-all border-b-8 border-indigo-600/20 pb-4 hover:border-indigo-400 flex items-center gap-6">
+                    manemanoj850@gmail.com <i class="far fa-copy text-sm opacity-30"></i>
+                </button>
+                <p class="text-slate-500 text-xs font-black uppercase tracking-[0.3em]">Click to copy email address</p>
+            </div>
+            
+            <div class="flex justify-center space-x-16 mb-32">
+                <a href="https://github.com/manemanoj11" target="_blank" class="text-slate-500 hover:text-white text-5xl transition transform hover:scale-125 hover:-rotate-6"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mane-manoj-5a9087222/" target="_blank" class="text-slate-500 hover:text-blue-500 text-5xl transition transform hover:scale-125 hover:rotate-6"><i class="fab fa-linkedin"></i></a>
+                <a href="https://hashnode.com/@ManeAndReact" target="_blank" class="text-slate-500 hover:text-indigo-400 text-5xl transition transform hover:scale-125 hover:-rotate-6"><i class="fa-brands fa-hashnode"></i></a>
+            </div>
+            
+            <div class="pt-16 border-t border-white/5">
+                <p class="text-[9px] text-slate-700 uppercase tracking-[0.5em] font-black italic">
+                    [SYSTEM_STATUS: PROD_STABLE] // Built by Mane Manoj © 2024
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- THREE.JS TECH STACK BACKGROUND ---
+        let scene, camera, renderer, techSprites = [];
+        const techStack = [
+            { name: "React", color: "#61DBFB" },
+            { name: "Node.js", color: "#68A063" },
+            { name: "Express", color: "#ffffff" },
+            { name: "MongoDB", color: "#4DB33D" },
+            { name: "Redux", color: "#764ABC" },
+            { name: "JavaScript", color: "#F7DF1E" },
+            { name: "TypeScript", color: "#007ACC" },
+            { name: "Tailwind", color: "#38B2AC" },
+            { name: "AWS SES", color: "#FF9900" },
+            { name: "Selenium", color: "#43B02A" },
+            { name: "Postman", color: "#FF6C37" },
+            { name: "MERN", color: "#818cf8" },
+            { name: "QA Engineer", color: "#fbbf24" }
+        ];
+
+        function createTextTexture(text, color) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 512;
+            canvas.height = 128;
+            ctx.font = 'bold 70px Inter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillStyle = color;
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 15;
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            for (let i = 0; i < 45; i++) {
+                const tech = techStack[i % techStack.length];
+                const texture = createTextTexture(tech.name, tech.color);
+                const material = new THREE.SpriteMaterial({ map: texture, transparent: true, opacity: 0.4 });
+                const sprite = new THREE.Sprite(material);
+                sprite.position.set((Math.random() - 0.5) * 45, (Math.random() - 0.5) * 45, (Math.random() - 0.5) * 25);
+                const scale = 4 + Math.random() * 2;
+                sprite.scale.set(scale, scale / 4, 1);
+                sprite.userData = { velX: (Math.random() - 0.5) * 0.007, velY: (Math.random() - 0.5) * 0.007, velZ: (Math.random() - 0.5) * 0.005 };
+                scene.add(sprite);
+                techSprites.push(sprite);
+            }
+            window.addEventListener('resize', onWindowResize, false);
+            animate();
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            techSprites.forEach(sprite => {
+                sprite.position.x += sprite.userData.velX;
+                sprite.position.y += sprite.userData.velY;
+                sprite.position.z += sprite.userData.velZ;
+                if (Math.abs(sprite.position.x) > 25) sprite.position.x *= -0.99;
+                if (Math.abs(sprite.position.y) > 25) sprite.position.y *= -0.99;
+                if (Math.abs(sprite.position.z) > 15) sprite.position.z *= -0.99;
+            });
+            renderer.render(scene, camera);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.section-reveal').forEach(section => observer.observe(section));
+
+        function copyEmail() {
+            const email = "manemanoj850@gmail.com";
+            const el = document.createElement('textarea');
+            el.value = email; document.body.appendChild(el);
+            el.select(); document.execCommand('copy');
+            document.body.removeChild(el);
+            const toast = document.getElementById('copy-toast');
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2500);
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
